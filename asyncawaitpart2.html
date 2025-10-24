@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>async await k prgrmae</title>
+</head>
+<body>
+    <script>
+        function fetchUserDetails(){
+            return new Promise((resolve,rejct) =>{
+                setTimeout(() =>{
+                    resolve("user details mil");
+                },500);
+            });
+        }
+            function fetchPost(){
+                return new Promise((resolve,reject) =>{
+                    setTimeout(() =>{
+                        resolve("user ki post mil gyi!");
+                    },1000);
+                });
+            
+
+        }
+
+        async function getuserinfo() {
+            try{
+                console.log("user details fetch kar rha h....");
+                let userDetails = await
+                fetchUserDetails();
+                console.log(userDetails);
+
+
+                console.log("user ki post fetch kar rha h.......");
+                let postdetails = await
+                fetchPost();
+
+                console.log(postdetails);
+
+                console.log("Data fetch karne ka kaam ho gya ha!");
+
+            }catch(error){
+                console.log("Error");
+            }
+        }
+        getuserinfo();
+
+        /* 2nd programe of this */
+
+
+        function downloadFile(){
+            return new Promise((resolve,reject) =>{
+                setTimeout(() =>{
+                    resolve("File upload ho gyi h.");
+                },3000);
+            });
+        }
+        function uploadData(){
+            return new Promise((resolve,reject) =>{
+                setTimeout(() =>{
+                    resolve("Data upload ho gaya.");
+                },2000);
+            });
+        }
+        async function handleFileOpreation(){
+            try{
+                console.log("File opreation shuru ho rha h.....");
+                let [dwonload,upload] = await Promise.all([downloadFile(),uploadData()]);
+
+                console.log(dwonload);
+                console.log(upload);
+                console.log("File Opreation ka kam complete ho chuka h.");
+               }catch(error){
+                console.log("Error");
+               }
+            }
+            handleFileOpreation();
+
+    </script>
+</body>
+</html>

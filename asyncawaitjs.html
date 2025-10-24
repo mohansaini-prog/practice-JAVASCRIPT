@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>async and await in js</title>
+</head>
+<body>
+    <script>
+        function paisetransferkro(amount)
+        {
+            return new Promise((resolve,reject) =>{
+                setTimeout(() =>{
+                    let transdersuccesfull = true;
+                    if(transdersuccesfull){
+                        resolve(`${amount} Transfer ho gye.`);
+                    }else{
+                        reject("transfer fail ho gya");
+                    };
+                },1000);
+            });
+        }
+        async function handletranction() {
+            try{
+                console.log("transction shuru ho gye h...!");
+                let result = await
+                paisetransferkro(5000);
+                console.log(result);
+            } catch(error){
+                console.log(error);
+            }
+            
+
+        }
+        handletranction();
+
+        /*2nd programe in js under in my bahsa*/
+
+
+
+    function fetchData(){
+            return new Promise((resolve,reject)=>{
+                
+                setTimeout(() => {
+                    resolve("user data mil gya!");
+                },5000);
+            });
+    }
+    function fetchTransactonhistory(){
+        return new Promise((resolve,reject)  =>{
+            setTimeout(() =>{
+                resolve("transaction history mil gyi!");
+            },3000);
+        });
+       
+    }
+    async function handleUserAccount(){
+        try{
+            console.log("user ka data fetch kar rha h.....");
+            let userData = await
+            fetchData();
+            console.log(userData);
+            console.log("Transaction History fetch kar rha h....");
+            let Transactionhistory = await
+            fetchTransactonhistory();
+            console.log(Transactionhistory);
+
+            console.log("sab data mil gya!");
+        }catch(error){
+            console.log("Error:  ", error);
+        }
+    }
+    handleUserAccount();
+
+    </script>
+</body>
+</html>

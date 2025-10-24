@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise object</title>
+</head>
+<body>
+    <script>
+        let meraPromise = new
+        Promise(function(resolve,reject){
+            let kamhogya = true;
+          
+            if(kamhogya){
+                resolve("Kaam Ho Gata");
+            }else{
+                reject("kaam fail ho gya");
+            } 
+            
+        });
+
+        meraPromise.then(function(result){
+            console.log(result);
+        })
+        meraPromise.catch(function(error){
+            console.log(error);
+        });
+
+        /*2nd progranme of callback in js mai */
+        let pkkavada = new
+        Promise((resolve,reject) => {
+            setTimeout(() => {
+            let vadapurahua = false;
+            if(vadapurahua){
+                resolve("dost ka vada pura hua !");
+            }else{
+                reject("dost ka vada pura nhi hua! ");
+            };
+        },3000);
+        
+    });
+
+    pkkavada.then(dosti =>
+    console.log(dosti));
+    pkkavada.catch(error =>
+        console.log(error)
+    );
+
+    /*3rd programe in the js meri bhasa  main*/
+
+    function fetchData(){
+        return new Promise((resolve,reject)=>{
+            let dataaya = true;
+            setTimeout(()=>{
+                if(dataaya){
+                    resolve("data succesfully aa gya");
+                }else("data succesfully nhi mil paya");
+            },5000);
+        });
+    }
+    fetchData().then(succes =>
+        console.log(succes))
+        .catch(unsuccsfull =>
+        console.log(unsuccsfull));
+
+
+    </script>
+</body>
+</html>

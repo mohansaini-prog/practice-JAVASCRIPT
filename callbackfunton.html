@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function datadikhayein(data){
+            console.log('data: '+ data);
+        }
+        function datalao(callback){
+            setTimeout(() => {
+                
+                callback('yeh server se aya data h ');
+            },3000);
+        }
+        datalao(datadikhayein);
+
+        /*2nd programe callback function in this page*/
+      function ramnaam(naam) {
+        console.log('Namste  '  + naam);
+      }
+      function meranaam(callback){
+        setTimeout(() =>{
+            callback('Mohan');
+        },4000);
+      }
+      meranaam(ramnaam);  
+    
+    </script>
+
+</html>
